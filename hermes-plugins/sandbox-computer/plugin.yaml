@@ -1,0 +1,10 @@
+name: sandbox-computer
+version: 1.0.0
+description: "Gives the agent one tool, sandbox_computer(goal): it asks the owner to let a separate throwaway computer with a web browser work on one goal. The tool starts nothing itself and returns only a status sentence. Without tools/sandbox.sh setup it registers nothing."
+author: "Hermes Assistant (local)"
+kind: standalone
+# register(ctx) is what wires the tool, and only when the sandbox computer is
+# set up. tools/sandbox.sh setup links and enables this plugin; install.sh and
+# update.sh never do.
+provides_tools:
+  - sandbox_computer

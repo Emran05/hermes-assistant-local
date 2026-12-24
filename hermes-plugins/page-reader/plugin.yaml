@@ -1,0 +1,9 @@
+name: page-reader
+version: 1.0.0
+description: "Reads web pages for web_extract without a paid service. A search-only backend (ddgs, SearXNG, Brave) finds pages but cannot open them. This provider fetches a public http or https page straight from this Mac, checks every address on the way so that nothing on this Mac or its network can be reached, and hands back the main text as Markdown."
+author: "Hermes Assistant (local)"
+kind: standalone
+# Hermes asks it only when web.extract_backend in ~/.hermes/config.yaml says page-reader.
+# install.sh and update.sh set that once (hermes-plugins/plugin_enable.py --extract-backend).
+provides_web_providers:
+  - page-reader

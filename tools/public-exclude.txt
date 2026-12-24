@@ -1,0 +1,17 @@
+# What a public release leaves out. tools/release.sh reads this file from the
+# release commit and takes these paths away before it builds the public commit.
+#
+# One path per line, from the top of the repository. A folder ends with "/".
+# A line whose path is not in the release stops it, so a renamed file cannot be
+# published by accident: change the line, or take it out when the file is gone.
+
+# this Mac's own Claude Code permissions, and a design skill made by others that
+# came without its licence; nothing in the app, the tests or the installer uses them
+.claude/
+
+# the owner's to-do list
+docs/NEEDS-YOU.md
+
+# an old export of the owner's own settings; the dashboard would show it to
+# everyone else as their own "legacy" export
+docs/state-snapshot.json
