@@ -221,8 +221,21 @@ got, c, t = begin({"run-box": [{"lines": [F("dead", p="screen")]}], "ps": [{"cod
 ck("the first could not be removed: no second beside it", got == "docker" and len(fake.calls(HOME, "run-box")) == 1, (got, c.failed))
 fake.plan(HOME)
 fake.forget(HOME)
-ev = threading.Event()
-threading.Thread(target=lambda: until(lambda: fake.calls(HOME, "ps")) and ev.set(), daemon=True).start()
+
+
+class StopAtPs(threading.Event):
+    """Stop is pressed when the first start is being cleared away. Asked, not
+    watched from a thread: on a slow Mac the thread saw it after the second start."""
+    def is_set(self):
+        if not super().is_set() and fake.calls(HOME, "ps"):
+            self.set()
+        return super().is_set()
+
+    def wait(self, timeout=None):
+        return self.is_set() or super().wait(timeout)
+
+
+ev = StopAtPs()
 got, c, t = begin({"run-box": [{"lines": [F("dead", p="screen")]}, GOOD]}, stop=ev)
 ck("Stop between the two tries: no second one", got == "Stopped" and len(fake.calls(HOME, "run-box")) == 1 and c.gone, (got, c.failed))
 said = []

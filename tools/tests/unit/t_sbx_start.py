@@ -75,6 +75,7 @@ LEFT = []                                   # what a run left behind: must stay 
 FAKE = r'''#!%(py)s
 import http.server, json, os, socket, ssl, sys, threading, time
 W = %(w)r
+socket.getfqdn = lambda name="": "x"      # http.server asks for it: half a minute on some Macs
 def with_the_suite():
     while True:
         time.sleep(1)

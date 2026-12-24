@@ -495,7 +495,8 @@ for name, a in (("prose", "I would click the blue button."), ("nothing", ""), ("
     ck("it was asked three times, told what was wrong, and did nothing", len(b.model.seen) == 3 and v["step"] == 0
        and "did not work" not in b.turns()[0] and all("Your last answer did not work: " in t for t in b.turns()[1:])
        and len(fake.calls(b.home, "exec")) == 1, (len(b.model.seen), v["step"]))
-v = b.run([lambda q: M.slow("Let me think about this. " * 400, 0.01)])
+# three answers of 150 small pieces each: a slow Mac needs far more than the usual 40 s
+v = b.run([lambda q: M.slow("Let me think about this. " * 400, 0.01)], s=200)
 ck("endless words are cut off", v["state"] == "failed" and b.until(lambda: b.model.closed == 3, 20) and "}" not in v["line"], b.model.closed)
 v = b.run([M.slow('{"action":"look"} and then ' + "x" * 4000, 0.05), DONE, DONE])
 ck("the stream ends with the first whole answer", v["state"] == "finished" and b.until(lambda: b.model.closed == 1, 20) and v["steps"][0]["words"] == "Looked again", b.model.closed)
